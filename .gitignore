@@ -1,0 +1,24 @@
+# build output
+dist/
+.astro/
+
+# deps
+node_modules/
+
+# test artifacts
+test-results/
+playwright-report/
+.playwright/
+coverage/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# env / os
+.env
+.env.*
+.DS_Store
+*.log

@@ -1,0 +1,53 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Capabilities from "../components/Capabilities.astro";
+import Controls from "../components/Controls.astro";
+import Output from "../components/Output.astro";
+import { ACCEPT_ATTR } from "../lib/config";
+---
+
+<Layout>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo material-symbols-outlined">docs</span>
+      <div>
+        <h1>Docling-WASM</h1>
+        <p class="tagline">PDF · EPUB · images · text → structured HTML, 100% in your browser</p>
+      </div>
+    </div>
+    <Capabilities />
+  </header>
+
+  <main>
+    <section class="dropzone" id="dropzone">
+      <input type="file" id="fileInput" accept={ACCEPT_ATTR} hidden />
+      <div class="dz-inner">
+        <div class="dz-icon material-symbols-outlined">upload_file</div>
+        <p class="dz-title">
+          Drop a document here, or
+          <md-text-button id="browseBtn">browse</md-text-button>
+        </p>
+        <p class="dz-sub">
+          PDF · EPUB · PNG/JPG/WebP/GIF/BMP · TXT/MD/HTML/CSV — nothing is uploaded, all processing is local
+        </p>
+      </div>
+    </section>
+
+    <Controls />
+
+    <section class="status card" id="status" hidden>
+      <md-linear-progress id="progress" value="0"></md-linear-progress>
+      <p id="statusText">Booting Python runtime…</p>
+    </section>
+
+    <Output />
+  </main>
+
+  <footer class="footer">
+    <span>Engine: Pyodide + docling_lite · Accel: WebGPU compute · Static, offline-capable</span>
+  </footer>
+
+  <script>
+    import "../app/main.ts";
+  </script>
+</Layout>

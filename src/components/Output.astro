@@ -1,0 +1,14 @@
+---
+// Rendered / source viewer. Tab switching via @material/web md-tabs.
+---
+<section class="output card" id="output" hidden>
+  <div class="output-head">
+    <div class="meta" id="meta"></div>
+    <md-tabs id="viewTabs" aria-label="Output view">
+      <md-primary-tab id="tab-rendered" aria-controls="renderFrame">Rendered</md-primary-tab>
+      <md-primary-tab id="tab-source" aria-controls="sourceView">HTML source</md-primary-tab>
+    </md-tabs>
+  </div>
+  <iframe id="renderFrame" class="render-frame" title="Rendered document" sandbox="allow-same-origin"></iframe>
+  <pre id="sourceView" class="source-view" hidden></pre>
+</section>

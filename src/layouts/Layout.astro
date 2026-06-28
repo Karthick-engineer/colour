@@ -1,0 +1,32 @@
+---
+import "../styles/global.css";
+import { PYODIDE_INDEX_URL } from "../lib/config";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = "Docling-WASM · Document → HTML renderer",
+  description = "High-performance, fully client-side document renderer. Python (Pyodide/WASM) converts PDF, EPUB, images and text to structured HTML, accelerated by WebGPU.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Material+Symbols+Outlined&display=swap"
+    />
+    <!-- Pyodide: CPython compiled to WebAssembly -->
+    <script is:inline src={`${PYODIDE_INDEX_URL}pyodide.js`}></script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,9 @@
+---
+// Capability chips (WASM / WebGPU / Python). State is filled in at runtime by
+// main.ts via the data-cap attributes. Uses @material/web assist chips.
+---
+<md-chip-set class="caps" role="group" aria-label="Runtime capabilities">
+  <md-assist-chip id="cap-wasm" label="WASM …" elevated></md-assist-chip>
+  <md-assist-chip id="cap-webgpu" label="WebGPU …" elevated></md-assist-chip>
+  <md-assist-chip id="cap-py" label="Python …" elevated></md-assist-chip>
+</md-chip-set>

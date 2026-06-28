@@ -1,0 +1,19 @@
+---
+// Conversion options + download action. All interactive elements come from
+// @material/web (md-switch, md-filled-button) — nothing hand-rolled.
+---
+<section class="controls card" id="controls" hidden>
+  <label class="toggle">
+    <md-switch id="gpuEnhance" selected></md-switch>
+    <span>GPU image enhancement (WebGPU)</span>
+  </label>
+  <label class="toggle">
+    <md-switch id="embedImages" selected></md-switch>
+    <span>Embed extracted images</span>
+  </label>
+  <div class="spacer"></div>
+  <md-filled-button id="downloadBtn" disabled>
+    <span class="material-symbols-outlined" slot="icon">download</span>
+    Download HTML
+  </md-filled-button>
+</section>

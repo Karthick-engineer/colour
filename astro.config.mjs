@@ -1,0 +1,14 @@
+import { defineConfig } from "astro/config";
+
+// Static output — the whole app is client-side, so it deploys to any static
+// host (GitHub Pages, Netlify, S3, …). Set `site`/`base` for project pages.
+export default defineConfig({
+  output: "static",
+  build: {
+    assets: "assets",
+  },
+  vite: {
+    // Pyodide is loaded from a CDN <script>, never bundled.
+    optimizeDeps: { exclude: ["pyodide"] },
+  },
+});

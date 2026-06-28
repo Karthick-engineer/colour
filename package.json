@@ -1,0 +1,28 @@
+{
+  "name": "docling-wasm",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "High-performance, fully client-side document → HTML renderer. Python (Pyodide/WASM) parsing + WebGPU image acceleration, built with Astro.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:py": "python -m pytest tests/python -q",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@material/web": "^2.3.0",
+    "astro": "^4.16.18"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^22.10.5",
+    "@webgpu/types": "^0.1.52",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  }
+}
