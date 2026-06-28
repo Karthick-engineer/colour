@@ -8,7 +8,9 @@ export default defineConfig({
     assets: "assets",
   },
   vite: {
-    // Pyodide is loaded from a CDN <script>, never bundled.
-    optimizeDeps: { exclude: ["pyodide"] },
+    // Pyodide is loaded from a CDN <script>, never bundled. ONNX Runtime Web
+    // loads its own .wasm assets at runtime from /ort, so keep it out of
+    // dep-prebundling to avoid wasm resolution issues.
+    optimizeDeps: { exclude: ["pyodide", "onnxruntime-web"] },
   },
 });

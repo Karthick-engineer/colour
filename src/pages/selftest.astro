@@ -1,0 +1,44 @@
+---
+import Layout from "../layouts/Layout.astro";
+// Diagnostics page: runs the ONNX document model in the browser via ONNX Runtime
+// Web and reports the backend + output. Used by the e2e suite to prove the
+// real model executes client-side (WebGPU when available, WASM otherwise).
+---
+<Layout title="Docling-WASM · self test">
+  <main>
+    <h1>ONNX Runtime Web self-test</h1>
+    <p>Runs the bundled document model in-browser and reports the result.</p>
+    <pre id="result" data-ok="pending">running…</pre>
+  </main>
+  <script>
+    import { DocumentModel } from "../lib/onnx";
+
+    const el = document.getElementById("result")!;
+    (async () => {
+      try {
+        const model = await DocumentModel.load();
+        const size = model.spec.size;
+        const data = new Uint8ClampedArray(size * size * 4).fill(128);
+        for (let i = 3; i < data.length; i += 4) data[i] = 255; // opaque alpha
+        const res = await model.analyzePixels({ width: size, height: size, data });
+        el.textContent = JSON.stringify(
+          {
+            backend: res.backend,
+            logitsLength: res.logits.length,
+            top: res.predictions[0],
+            coldMs: Math.round(res.timings.coldMs),
+            warmMs: Math.round(res.timings.warmMs),
+          },
+          null,
+          2,
+        );
+        el.setAttribute("data-ok", "true");
+        el.setAttribute("data-backend", res.backend);
+        el.setAttribute("data-logits", String(res.logits.length));
+      } catch (e) {
+        el.textContent = "ERROR: " + (e as Error).message;
+        el.setAttribute("data-ok", "false");
+      }
+    })();
+  </script>
+</Layout>

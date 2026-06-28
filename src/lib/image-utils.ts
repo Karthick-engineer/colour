@@ -1,14 +1,19 @@
 import type { PixelImage } from "./types";
 
-/** Decode a data: URL (or any image URL) into a raw RGBA PixelImage. */
-export async function decodeImage(src: string): Promise<PixelImage> {
+/**
+ * Decode a data: URL (or any image URL) into a raw RGBA PixelImage. When `size`
+ * is given the image is resized (stretched) to `size`×`size` — the square input
+ * exported vision models expect.
+ */
+export async function decodeImage(src: string, size?: number): Promise<PixelImage> {
   const blob = await (await fetch(src)).blob();
   const bitmap = await createImageBitmap(blob);
-  const { width, height } = bitmap;
+  const width = size ?? bitmap.width;
+  const height = size ?? bitmap.height;
   const canvas = new OffscreenCanvas(width, height);
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   if (!ctx) throw new Error("2D context unavailable");
-  ctx.drawImage(bitmap, 0, 0);
+  ctx.drawImage(bitmap, 0, 0, width, height);
   bitmap.close();
   const { data } = ctx.getImageData(0, 0, width, height);
   return { width, height, data };

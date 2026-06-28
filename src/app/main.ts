@@ -30,6 +30,7 @@ const els = {
   controls: $("controls") as HTMLElement,
   gpuEnhance: $("gpuEnhance") as HTMLInputElement,
   embedImages: $("embedImages") as HTMLInputElement,
+  runModel: $("runModel") as HTMLInputElement,
   downloadBtn: $("downloadBtn") as HTMLButtonElement,
   status: $("status") as HTMLElement,
   progress: $("progress") as HTMLElement & { value: number },
@@ -70,6 +71,7 @@ async function handleFile(file: File): Promise<void> {
     const result = await convertDocument(file, {
       enhanceImages: els.gpuEnhance.hasAttribute("selected"),
       embedImages: els.embedImages.hasAttribute("selected"),
+      runModel: els.runModel.hasAttribute("selected"),
       preferGpu: true,
       progress: setStatus,
     });
@@ -100,6 +102,13 @@ function metaLine(r: ConversionResult): string {
   if (r.numImages) bits.push(`${r.numImages} images (${r.backend})`);
   bits.push(`parse ${r.timings.parseMs.toFixed(0)}ms`);
   if (r.timings.gpuMs) bits.push(`gpu ${r.timings.gpuMs.toFixed(0)}ms`);
+  if (r.model) {
+    const top = r.model.results[0]?.predictions[0];
+    bits.push(
+      `<b>model:${r.model.backend}</b>` +
+        (top ? ` ${top.label} ${(top.score * 100).toFixed(0)}%` : ""),
+    );
+  }
   return bits.join(" · ");
 }
 

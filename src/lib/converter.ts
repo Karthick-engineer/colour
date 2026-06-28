@@ -8,15 +8,21 @@ import type {
 import { PythonRuntime } from "./pyodide-runner";
 import { createImageProcessor } from "./webgpu";
 import { decodeImage, encodePng } from "./image-utils";
+import { getDocumentModel, type DocumentModel } from "./onnx";
+import { annotateWithModel } from "./analyze";
 
 interface ConvertOptions {
   enhanceImages?: boolean;
   embedImages?: boolean;
   enhanceParams?: EnhanceParams;
   preferGpu?: boolean;
+  /** Run the ONNX document (layout) model over images via ONNX Runtime Web. */
+  runModel?: boolean;
   progress?: ProgressFn;
   /** Injected for testing; defaults to the real WebGPU/Canvas2D factory. */
   processorFactory?: (preferGpu: boolean) => Promise<ImageProcessor>;
+  /** Injected for testing; defaults to the cached ONNX document model. */
+  modelLoader?: () => Promise<DocumentModel>;
 }
 
 interface PyPayload {
@@ -40,8 +46,10 @@ export async function convertDocument(
     embedImages = true,
     enhanceParams = DEFAULT_ENHANCE,
     preferGpu = true,
+    runModel = false,
     progress,
     processorFactory = createImageProcessor,
+    modelLoader = getDocumentModel,
   } = opts;
 
   const t0 = performance.now();
@@ -55,6 +63,8 @@ export async function convertDocument(
   let html = payload.html;
   let backend: ConversionResult["backend"] = "none";
   let gpuMs = 0;
+  let modelMs = 0;
+  let model: ConversionResult["model"];
 
   if (enhanceImages && payload.num_images > 0) {
     const gpuStart = performance.now();
@@ -68,6 +78,19 @@ export async function convertDocument(
     gpuMs = performance.now() - gpuStart;
   }
 
+  if (runModel && payload.num_images > 0) {
+    const modelStart = performance.now();
+    try {
+      const docModel = await modelLoader();
+      const annotated = await annotateWithModel(html, docModel, progress);
+      html = annotated.html;
+      model = { backend: annotated.backend, results: annotated.results };
+    } catch {
+      /* model stage is optional; keep the un-annotated HTML on failure */
+    }
+    modelMs = performance.now() - modelStart;
+  }
+
   progress?.("Done", 1.0);
   return {
     name: file.name,
@@ -76,8 +99,9 @@ export async function convertDocument(
     meta: payload.meta,
     numImages: payload.num_images,
     numBlocks: payload.num_blocks,
-    timings: { parseMs, gpuMs, totalMs: performance.now() - t0 },
+    timings: { parseMs, gpuMs, modelMs, totalMs: performance.now() - t0 },
     backend,
+    model,
   };
 }
 

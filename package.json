@@ -4,6 +4,9 @@
   "type": "module",
   "description": "High-performance, fully client-side document → HTML renderer. Python (Pyodide/WASM) parsing + WebGPU image acceleration, built with Astro.",
   "scripts": {
+    "setup:ort": "node scripts/setup-ort.mjs",
+    "predev": "node scripts/setup-ort.mjs",
+    "prebuild": "node scripts/setup-ort.mjs",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
@@ -15,7 +18,8 @@
   },
   "dependencies": {
     "@material/web": "^2.3.0",
-    "astro": "^4.16.18"
+    "astro": "^4.16.18",
+    "onnxruntime-web": "^1.27.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.1",

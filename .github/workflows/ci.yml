@@ -16,6 +16,8 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - name: Copy ONNX Runtime assets
+        run: npm run setup:ort
       - name: Type check
         run: npx tsc --noEmit
       - name: Unit tests (Vitest)

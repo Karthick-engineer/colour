@@ -31,8 +31,13 @@ export interface ConversionResult {
   meta: Record<string, unknown>;
   numImages: number;
   numBlocks: number;
-  timings: { parseMs: number; gpuMs: number; totalMs: number };
+  timings: { parseMs: number; gpuMs: number; modelMs: number; totalMs: number };
   backend: ImageProcessor["backend"] | "none";
+  /** Set when the ONNX document model ran over the images. */
+  model?: {
+    backend: "webgpu" | "wasm";
+    results: InferenceResult[];
+  };
 }
 
 /** Progress callback shared across the stack. */
@@ -50,3 +55,30 @@ export const DEFAULT_ENHANCE: EnhanceParams = {
   saturation: 1.06,
   sharpen: 0.35,
 };
+
+// --- ONNX document model (real Docling models via ONNX Runtime Web) --------
+
+/** Metadata describing an exported document model's I/O contract. */
+export interface ModelSpec {
+  labels: string[];
+  input: string;
+  output: string;
+  size: number; // square input edge, e.g. 224 or 640
+  mean: [number, number, number];
+  std: [number, number, number];
+}
+
+/** A single classification result. */
+export interface Prediction {
+  label: string;
+  score: number;
+  index: number;
+}
+
+/** Output of running the document model on one image. */
+export interface InferenceResult {
+  backend: "webgpu" | "wasm";
+  predictions: Prediction[];
+  logits: number[];
+  timings: { coldMs: number; warmMs: number };
+}

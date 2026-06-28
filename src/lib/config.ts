@@ -15,6 +15,17 @@ export const PYTHON_MODULES = [
 
 export const SHADER_URL = "/shaders/image_process.wgsl";
 
+// --- ONNX Runtime Web (real Docling models run here, in-browser) ----------
+/** Where the ORT wasm/mjs assets are served from (copied by scripts/setup-ort.mjs). */
+export const ORT_WASM_PATH = "/ort/";
+/**
+ * Document model served as ONNX. Defaults to the tiny bundled demo so the site
+ * works out-of-the-box; run `python scripts/export_docling_onnx.py` to drop the
+ * real Docling layout model in and point this at it.
+ */
+export const DOC_MODEL_URL = "/models/doc-tiny.onnx";
+export const DOC_MODEL_LABELS_URL = "/models/doc-tiny.labels.json";
+
 /** Extensions the UI advertises / accepts. Mirrors docling_lite.SUPPORTED. */
 export const SUPPORTED_EXTENSIONS = [
   ".pdf", ".epub",
